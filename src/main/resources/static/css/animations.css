@@ -1,0 +1,71 @@
+/* ============================================================
+   14. АНИМАЦИИ (Оптимизированные)
+   ============================================================ */
+
+/* Легкая пульсация прозрачности для надписи "Ваш ход" */
+@keyframes my-turn-fade {
+    0%, 100% { opacity: 0.5; }
+    50%      { opacity: 1; }
+}
+
+/* Пульсация для карт, которые надо обязательно разыграть (Шут) */
+@keyframes pending-pulse {
+    0%, 100% { outline: 2px solid rgba(0, 255, 255, 0.4); }
+    50%      { outline: 2px solid rgba(0, 255, 255, 1); }
+}
+
+/* Пульсация для доступных предметов (Фаза 2) */
+@keyframes item-pulse {
+    0%, 100% { 
+        box-shadow: 0 0 8px rgba(212, 175, 55, 0.4); 
+        background: rgba(212, 175, 55, 0.1);
+    }
+    50% { 
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.7); 
+        background: rgba(212, 175, 55, 0.3);
+    }
+}
+
+/* Пульсация для бирюзовых кнопок и эффектов */
+@keyframes cyan-pulse {
+    0%, 100% { 
+        outline: 2px solid rgba(0, 255, 255, 0.3); 
+        background: rgba(0, 255, 255, 0.05);
+    }
+    50% { 
+        outline: 2px solid rgba(0, 255, 255, 1); 
+        background: rgba(0, 255, 255, 0.15);
+    }
+}
+/* Анимация розыгрыша карты из руки */
+@keyframes playCardExit {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        /* Используем translate и scale, чтобы не конфликтовать с transform веера */
+        translate: 0 -100px;
+        scale: 0.6;
+    }
+}
+
+.card-playing {
+    animation: playCardExit 0.2s ease-in forwards;
+    pointer-events: none; /* Чтобы нельзя было кликнуть дважды */
+    z-index: 100;
+}
+
+@keyframes rotate-phone {
+    0%, 20%   { transform: rotate(0deg); }
+    55%, 80%  { transform: rotate(90deg); }
+    100%      { transform: rotate(0deg); }
+}
+@keyframes rotate-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes start-game-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+    50%      { box-shadow: 0 0 40px rgba(212, 175, 55, 0.45); }
+}

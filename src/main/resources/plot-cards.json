@@ -1,0 +1,164 @@
+{
+  "plotA": [
+    {
+      "id": "A1",
+      "name": "Путь: Добычи",
+      "imageUrl": "/images/cards/Path_Loot.webp",
+      "effects": [
+        {
+          "id": "A1_effect_1",
+          "description": "Использовать: Доспех. Получить: верхнюю карту сброса",
+          "requiredItems": ["ARMOR"],
+          "targetType": null,
+          "reward": {
+            "points": 0,
+            "cards": 0,
+            "coin": 0,
+            "takeDiscardTop": true
+          }
+        },
+        {
+          "id": "A1_effect_2",
+          "description": "Использовать: Меч. Убить: лиходея. Награда: 3 ПО",
+          "requiredItems": ["SWORD"],
+          "targetType": "VILLAIN",
+          "reward": {
+            "points": 3,
+            "cards": 0,
+            "coin": 0,
+            "takeDiscardTop": false
+          }
+        },
+        {
+          "id": "A1_effect_3",
+          "description": "Использовать: Посох. Награда: Золото, карта из колоды и 1 ПО",
+          "requiredItems": ["WAND"],
+          "targetType": null,
+          "reward": {
+            "points": 1,
+            "cards": 1,
+            "coin": 1,
+            "takeDiscardTop": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Путь: Интриг",
+      "imageUrl": "/images/cards/Path_Intrigue.webp",
+      "effects": [
+        {
+          "id": "A2_effect_1",
+          "description": "Использовать: Посох. Дар: +1 к розыгрышу карт",
+          "requiredItems": ["WAND"],
+          "targetType": null,
+          "reward": {
+            "points": 0,
+            "cards": 0,
+            "coin": 0,
+            "extraCardThisTurn": true
+          }
+        },
+        {
+          "id": "A2_effect_2",
+          "description": "Использовать: Меч. Убить: лиходея. Награда: Золото и 1 ПО",
+          "requiredItems": ["SWORD"],
+          "targetType": "VILLAIN",
+          "reward": {
+            "points": 1,
+            "cards": 0,
+            "coin": 1,
+            "takeDiscardTop": false
+          }
+        },
+        {
+          "id": "A2_effect_3",
+          "description": "Использовать: Доспех. Условие: лиходей перед вами. Награда: все соперники отдают вам по 1 ПО. Если у соперника нет ПО, он теряет карту",
+          "requiredItems": ["ARMOR"],
+          "targetType": null,
+          "reward": {
+            "points": 0,
+            "cards": 0,
+            "coin": 0,
+            "stealPoints": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Путь: Испытаний",
+      "imageUrl": "/images/cards/Path_Trial.webp",
+      "effects": [
+        {
+          "id": "A3_effect_1",
+          "description": "Использовать: Меч и Доспех. Награда: 2 карты из колоды и 3 ПО",
+          "requiredItems": ["ARMOR", "SWORD"],
+          "targetType": null,
+          "reward": {
+            "points": 3,
+            "cards": 2,
+            "coin": 0,
+            "takeDiscardTop": false
+          }
+        },
+        {
+          "id": "A3_effect_2",
+          "description": "Использовать: Посох. Убить: лиходея. Награда: Золото и 1 ПО",
+          "requiredItems": ["WAND"],
+          "targetType": "VILLAIN",
+          "reward": {
+            "points": 1,
+            "cards": 0,
+            "coin": 1,
+            "takeDiscardTop": false
+          }
+        }
+      ]
+    }
+  ],
+  "plotB": [
+    {
+      "id": "B1",
+      "name": "Цель: Господства",
+      "imageUrl": "/images/cards/Goal_Dominion.webp",
+      "effects": [
+        {
+          "id": "B1_effect_1",
+          "description": "Условие: меч и лиходей / меч и путник. Награда: 3 ПО за каждую пару"
+        },
+        {
+          "id": "B1_effect_2",
+          "description": "Условие: Золото + карты на руках. Награда: 1 место — 10 ПО, 2 — 5 ПО, 3 — 2 ПО, 4 — 0 ПО"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Цель: Роскоши",
+      "imageUrl": "/images/cards/Goal_Luxury.webp",
+      "effects": [
+        {
+          "id": "B2_effect_1",
+          "description": "Условие: 3 золота + посох. Награда: 12 ПО за каждый набор"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "Цель: Богатства",
+      "imageUrl": "/images/cards/Goal_Wealth.webp",
+      "effects": [
+        {
+          "id": "B3_effect_1",
+          "description": "Условие: Меч + доспех. Награда: 3 золота за каждую пару"
+        },
+        {
+          "id": "B3_effect_2",
+          "description": "Эффект: количество золота = ПО. Уточнение: 0-1 = -4 ПО, 2 = 0 ПО, 3 = 2 ПО, 4 = 5 ПО, 5 = 10 ПО, 6 = 16 ПО, 7+ = 20 ПО"
+        }
+      ]
+    }
+  ]
+}

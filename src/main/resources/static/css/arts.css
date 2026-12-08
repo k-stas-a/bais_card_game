@@ -1,0 +1,30 @@
+/* ============================================================
+   17. Арты
+   ============================================================ */
+
+   .card-art-img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 5px; 
+    display: block; 
+}
+.buff-circle .buff-img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 50%; 
+    display: block; 
+}
+#cardModal .modal-icon .modal-img { 
+    max-width: 200px; 
+    max-height: min(200px, 32vh);  
+    object-fit: contain; 
+    display: block; 
+    margin: 0 auto; 
+}
+/* Путь и Цель: сначала текст, потом картинка */
+#cardModal .modal-content:has(.plot-effect-btn) h2          { order: 1; }
+#cardModal .modal-content:has(.plot-effect-btn) .modal-text { order: 2; }
+#cardModal .modal-content:has(.plot-effect-btn) .modal-icon { order: 3; }
+

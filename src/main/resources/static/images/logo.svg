@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 216" width="160" role="img" aria-label="BAiS — Butcher and AI Synergy">
+  <title>BAiS — Butcher and AI Synergy</title>
+  <defs>
+    <!-- Металл: золото и сталь -->
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#fdf3c0"/>
+      <stop offset="0.25" stop-color="#f4d97a"/>
+      <stop offset="0.5"  stop-color="#d4af37"/>
+      <stop offset="0.75" stop-color="#a8842a"/>
+      <stop offset="1"    stop-color="#7a5c16"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"    stop-color="#eef3f8"/>
+      <stop offset="0.45" stop-color="#c3ccd6"/>
+      <stop offset="0.75" stop-color="#8d98a4"/>
+      <stop offset="1"    stop-color="#6d7883"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Фон-медальон: тёмное небо с мягким свечением к центру -->
+    <radialGradient id="bg" cx="0.5" cy="0.35" r="0.9">
+      <stop offset="0"    stop-color="#3a2c5e"/>
+      <stop offset="0.55" stop-color="#241b3e"/>
+      <stop offset="1"    stop-color="#100b1e"/>
+    </radialGradient>
+    <radialGradient id="sparkGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"    stop-color="#f4d97a" stop-opacity="0.55"/>
+      <stop offset="0.6"  stop-color="#f4d97a" stop-opacity="0.15"/>
+      <stop offset="1"    stop-color="#f4d97a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Свечение и тень -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="1.5" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+
+    <!-- Дуга для подписи по нижней кромке -->
+    <path id="subtitleArc" d="M 38 152 A 78 78 0 0 0 182 152" fill="none"/>
+
+    <!-- Тесак (один, переиспользуется дважды) -->
+    <g id="cleaver">
+      <!-- лезвие -->
+      <path d="M86 52 h28 v56 c0 4 -3 6 -7 6 h-14 c-4 0 -7 -2 -7 -6 z"
+            fill="url(#steel)" stroke="#4a4f57" stroke-width="1.5"/>
+      <!-- блик на клинке -->
+      <rect x="88.5" y="55" width="5" height="48" rx="2.5"
+            fill="url(#sheen)" opacity="0.55"/>
+      <!-- кровосток -->
+      <line x1="94" y1="60" x2="94" y2="98" stroke="#565c66" stroke-width="1.2" opacity="0.7"/>
+      <!-- глянец на режущей кромке -->
+      <path d="M90 110 L108 110" stroke="#f4f8ff" stroke-width="1" opacity="0.35"/>
+      <!-- отверстие -->
+      <circle cx="106" cy="62" r="4" fill="#1b1430" stroke="#4a4f57" stroke-width="1.5"/>
+      <!-- рукоять -->
+      <rect x="93" y="112" width="14" height="52" rx="6"
+            fill="#5b3a24" stroke="#3a2416" stroke-width="1.5"/>
+      <!-- обмотка -->
+      <line x1="94" y1="132" x2="106" y2="126" stroke="#3a2416" stroke-width="1.2" opacity="0.6"/>
+      <line x1="94" y1="148" x2="106" y2="142" stroke="#3a2416" stroke-width="1.2" opacity="0.6"/>
+      <circle cx="100" cy="124" r="2.5" fill="#d4af37"/>
+      <circle cx="100" cy="140" r="2.5" fill="#d4af37"/>
+      <!-- навершие -->
+      <circle cx="100" cy="166" r="4.5" fill="url(#gold)" stroke="#5a430f" stroke-width="1"/>
+    </g>
+  </defs>
+
+  <!-- Внешняя фиолетовая аура -->
+  <circle cx="110" cy="108" r="105.5" fill="none" stroke="#b88aff" stroke-opacity="0.25" stroke-width="1"/>
+
+  <!-- Золотое кольцо со свечением -->
+  <circle cx="110" cy="108" r="100" fill="none" stroke="url(#gold)" stroke-width="6" filter="url(#glow)"/>
+  <circle cx="110" cy="108" r="96.5" fill="none" stroke="#6a5a30" stroke-width="1" opacity="0.8"/>
+
+  <!-- Тёмный фон -->
+  <circle cx="110" cy="108" r="97" fill="url(#bg)"/>
+
+  <!-- Металлические блики на кольце -->
+  <path d="M 23 57.75 A 100 100 0 0 1 23 158.25" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2.5"/>
+  <path d="M 197 57.75 A 100 100 0 0 0 197 158.25" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+
+  <!-- Заклёпки на кольце -->
+  <circle cx="197" cy="57.75" r="3" fill="url(#gold)"/>
+  <circle cx="23"  cy="57.75" r="3" fill="url(#gold)"/>
+  <circle cx="23"  cy="158.25" r="3" fill="url(#gold)"/>
+  <circle cx="197" cy="158.25" r="3" fill="url(#gold)"/>
+
+  <!-- Звёзды -->
+  <circle cx="65"  cy="66"  r="1.3" fill="#cfc4ff" opacity="0.5"/>
+  <circle cx="152" cy="84"  r="1"   fill="#cfc4ff" opacity="0.4"/>
+  <circle cx="88"  cy="158" r="1"   fill="#cfc4ff" opacity="0.35"/>
+  <circle cx="138" cy="54"  r="1.4" fill="#cfc4ff" opacity="0.5"/>
+  <circle cx="58"  cy="126" r="0.9" fill="#cfc4ff" opacity="0.3"/>
+  <circle cx="163" cy="138" r="1"   fill="#cfc4ff" opacity="0.4"/>
+  <circle cx="120" cy="168" r="0.8" fill="#cfc4ff" opacity="0.3"/>
+
+  <!-- Заголовок: тёмная подложка (гравировка) + золото -->
+  <text x="110" y="56" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="33" letter-spacing="2" fill="#2a1c06">
+    <tspan>B</tspan><tspan>Ai</tspan><tspan>S</tspan>
+  </text>
+  <text x="110" y="54" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="33" letter-spacing="2" stroke="#3a2a08" stroke-width="0.6">
+    <tspan fill="#d63a3a">B</tspan><tspan fill="url(#gold)">Ai</tspan><tspan fill="#f4e9c8">S</tspan>
+  </text>
+
+  <!-- Подпись по нижней дуге -->
+  <text font-family="Georgia, serif" font-size="8.5" letter-spacing="1.5" fill="#9990a8" opacity="0.9">
+    <textPath href="#subtitleArc" startOffset="50%" text-anchor="middle">BUTCHER × AI SYNERGY</textPath>
+  </text>
+
+  <!-- Тесаки накрест -->
+  <g filter="url(#drop)" transform="translate(10,8)">
+    <use href="#cleaver" transform="rotate(-38 100 118)"/>
+    <use href="#cleaver" transform="rotate(38 100 118)"/>
+  </g>
+
+  <!-- Узлы нейросети, связанные с искрой (AI-мотив) -->
+  <g stroke="#b88aff" stroke-opacity="0.55" stroke-width="1">
+    <line x1="74"  y1="126" x2="110" y2="126"/>
+    <line x1="146" y1="126" x2="110" y2="126"/>
+  </g>
+  <circle cx="74"  cy="126" r="2.8" fill="#b88aff"/>
+  <circle cx="74"  cy="126" r="1"   fill="#ffffff" opacity="0.8"/>
+  <circle cx="146" cy="126" r="2.8" fill="#b88aff"/>
+  <circle cx="146" cy="126" r="1"   fill="#ffffff" opacity="0.8"/>
+
+  <!-- Искра синергии: свечение, звезда, ядро -->
+  <circle cx="110" cy="126" r="26" fill="url(#sparkGlow)"/>
+  <g transform="translate(110 126)" filter="url(#glow)">
+    <path d="M0 -22 L5 -5 22 0 5 5 0 22 -5 5 -22 0 -5 -5 Z"
+          fill="#f4d97a" stroke="#d4af37" stroke-width="1.5"/>
+  </g>
+  <circle cx="110" cy="126" r="4" fill="#fffbe8"/>
+</svg>

@@ -1,0 +1,163 @@
+/* ============================================================
+   4. ЗОНА: СОПЕРНИКИ (Верх)
+   ============================================================ */
+#opponentsContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+    margin-top: -1px;
+    z-index: 50;
+    pointer-events: none;
+}
+#opponentsContainer.single-opponent {
+    justify-content: center;
+}
+
+.opponent {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: clamp(140px, 25vw, 200px);
+    background: transparent;
+    pointer-events: auto;
+}
+
+/* Строка 1: Имя и Очки */
+.opponent-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 4px 10px;
+    background: rgba(15, 12, 24, 0.9);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    z-index: 10;
+}
+.opponent-header .player-name {
+    font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+    font-weight: bold;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.opponent-header .opponent-stats {
+    font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Строка 2: Предметы */
+.opponent-items-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    padding: 4px;
+    background: rgba(15, 12, 24, 0.85);
+    border: 1px solid var(--panel-border);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    z-index: 9;
+    margin-top: -2px;
+}
+.opponent-items-row .item-badge {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    color: var(--text-main);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    gap: 2px;
+}
+.opponent-items-row .item-count {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Подсветка текущего игрока */
+.opponent.current .opponent-header,
+.opponent.current .opponent-items-row {
+    border-color: var(--purple);
+    box-shadow: 0 0 10px var(--purple-glow);
+}
+
+/* Строка 3: Веер карт и Бафы */
+.opponent-fan-wrapper {
+    position: relative;
+    width: 100%;
+    height: clamp(70px, 15vh, 110px);
+    margin-top: 5px;
+}
+.opponent-fan-container {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Повороты контейнеров */
+.opponent.opp-left .opponent-fan-container {
+    transform-origin: top left;
+    transform: rotate(-35deg);
+    left: 10%;
+    justify-content: flex-start;
+}
+.opponent.opp-right .opponent-fan-container {
+    transform-origin: top right;
+    transform: rotate(35deg);
+    right: 10%;
+    justify-content: flex-end;
+}
+.opponent.opp-center .opponent-fan-container {
+    transform-origin: top center;
+    transform: rotate(0deg);
+    top: -15px;
+}
+
+.opponent-fan-container .card-back {
+    --opp-card-h: clamp(70px, 15vh, 100px);
+    --opp-card-w: calc(var(--opp-card-h) / 1.44);
+    width: var(--opp-card-w);
+    height: var(--opp-card-h);
+    background: linear-gradient(135deg, #1a1428, var(--card-bot));
+    border: 1px solid #4a3a1a;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--opp-card-w) * 0.5);
+    color: var(--gold);
+    box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.15), 0 2px 5px rgba(0,0,0,0.5);
+    transform-origin: top center;
+    margin: 0 -10px;
+    position: absolute;
+}
+
+.opponent-buffs {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+    z-index: 15;
+    pointer-events: auto; 
+}
+.opponent-buffs .buff-circle {
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+

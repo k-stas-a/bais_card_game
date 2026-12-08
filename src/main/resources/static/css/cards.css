@@ -1,0 +1,106 @@
+/* ============================================================
+   8. КАРТЫ (Базовые стили и контекстные размеры)
+   ============================================================ */
+.card {
+    position: relative;
+    background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    box-shadow: inset 0 0 20px rgba(80, 60, 140, 0.15), 0 3px 10px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    font-family: var(--font-card);
+    cursor: pointer;
+    color: var(--text-main);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Полоска типа */
+.card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    z-index: 3;
+    box-shadow: 0 0 10px currentColor;
+    background: #666;
+}
+.card.card-man::before     { background: #4a86c9; color: #4a86c9; }
+.card.card-woman::before   { background: #b85cc9; color: #b85cc9; }
+.card.card-villain::before { background: #d63a3a; color: #d63a3a; }
+.card.card-place::before   { background: #3fb856; color: #3fb856; }
+.card.card-event::before   { background: #e0a838; color: #e0a838; }
+.card.card-night::before   { background: #5a6acc; color: #5a6acc; }
+
+/* Слои карты */
+.card-art {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.5rem, 5vh, 3rem);
+}
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.7) 100%);
+}
+.card-points {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: calc(var(--card-w) * 0.22);
+    color: var(--gold);
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+}
+
+/* Размеры по зонам */
+#currentPlayerHand .card {
+    --hand-card-h: clamp(80px, 22vh, 130px);
+    --hand-card-w: calc(var(--hand-card-h) / 1.44);
+    width: var(--hand-card-w);
+    height: var(--hand-card-h);
+    flex-shrink: 0;
+    margin: 0 -0.6vw;
+    transform-origin: bottom center;
+    will-change: transform;
+}
+#currentPlayerHand .card .card-points { font-size: calc(var(--hand-card-w) * 0.28); }
+
+#currentPlayerPersonal .card {
+    --mini-card-h: clamp(40px, 10vh, 60px);
+    --mini-card-w: calc(var(--mini-card-h) / 1.44);
+    width: var(--mini-card-w);
+    height: var(--mini-card-h);
+    flex-shrink: 0;
+}
+
+.discard-pile .card {
+    --disc-card-h: clamp(44px, 11vh, 64px);
+    --disc-card-w: calc(var(--disc-card-h) / 1.44);
+    width: var(--disc-card-w);
+    height: var(--disc-card-h);
+}
+
+/* Рубашка */
+.card-back {
+    --back-card-h: clamp(40px, 10vh, 60px);
+    --back-card-w: calc(var(--back-card-h) / 1.44);
+    width: var(--back-card-w);
+    height: var(--back-card-h);
+    border-radius: 4px;
+    background: linear-gradient(135deg, #1a1428, var(--card-bot));
+    border: 1px solid #4a3a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--back-card-w) * 0.5);
+    color: var(--gold);
+    box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.15);
+}
+

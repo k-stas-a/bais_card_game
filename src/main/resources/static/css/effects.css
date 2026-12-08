@@ -1,0 +1,68 @@
+/* ============================================================
+   10. БАФФЫ И ПОДСВЕТКА ЦЕЛЕЙ
+   ============================================================ */
+.buff-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--type-color, rgba(255, 255, 255, 0.2)); /* было 1px белой */
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.buff-circle:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 12px var(--type-color, currentColor); /* было currentColor — белым и светилось */
+}
+.buff-circle.man     { --type-color: #4a86c9; background: var(--type-color); color: #fff; }
+.buff-circle.woman   { --type-color: #b85cc9; background: var(--type-color); color: #fff; }
+.buff-circle.villain { --type-color: #d63a3a; background: var(--type-color); color: #fff; }
+.buff-circle.place   { --type-color: #3fb856; background: var(--type-color); color: #fff; }
+.buff-circle.event   { --type-color: #e0a838; background: var(--type-color); color: #fff; }
+
+/* Состояния целей */
+.card.target-available, 
+.buff-circle.target-available {
+    border-color: #ffcc00;
+    box-shadow: 0 0 12px #ffcc00;
+    cursor: pointer;
+}
+.buff-circle.target-available {
+    transform: scale(1.1);
+}
+
+.card.target-selected, 
+.buff-circle.target-selected {
+    border-color: #00ff88;
+    box-shadow: 0 0 12px #00ff88;
+}
+.buff-circle.target-selected {
+    transform: scale(1.15);
+    z-index: 100;
+}
+
+.card.pending-card {
+    border-color: #00ffff;
+    animation: pending-pulse 1.5s infinite;
+}
+
+/* Подсветка доступных предметов в Фазе 2 */
+.item-circle.highlight {
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 6px;
+    cursor: pointer;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+    animation: item-pulse 1.5s infinite;
+    z-index: 30;
+}
+.pulse-warning {
+    animation: cyan-pulse 1.2s infinite;
+    border-color: #00ffff !important;
+    color: #e0ffff !important;
+}
+

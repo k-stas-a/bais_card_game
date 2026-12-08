@@ -1,0 +1,281 @@
+/* ============================================================
+   13. МЕНЮ / ЛОББИ (Перенос)
+   ============================================================ */
+.menu-panel {
+    background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+    border: 1px solid var(--panel-border);
+    border-top: 2px solid var(--panel-gold-top);
+    border-radius: 8px;
+    padding: 50px 70px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(80, 60, 140, 0.08);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-items: center;
+    max-width: 90vw;
+}
+.menu-panel h1 {
+    font-family: var(--font-title);
+    color: var(--gold-soft);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+.menu-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: -14px;
+}
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lobby-panel {
+    background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+    border: 1px solid var(--panel-border);
+    border-top: 2px solid var(--panel-gold-top);
+    border-radius: 8px;
+    padding: 24px 30px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(80, 60, 140, 0.08);
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.lobby-panel h2 {
+    font-family: var(--font-title);
+    color: var(--gold-soft);
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.lobby-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+.lobby-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+.lobby-item {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--panel-border);
+}
+.lobby-item-host { flex: 1; color: var(--text-main); font-weight: 600; }
+.lobby-item-slots { color: var(--text-muted); font-size: 0.9rem; min-width: 40px; text-align: center; }
+.lobby-footer { display: flex; justify-content: flex-start; }
+.lobby-room-info { display: flex; flex-direction: column; gap: 6px; }
+.lobby-players-block { display: flex; flex-direction: column; gap: 6px; }
+.lobby-players { display: flex; flex-direction: column; gap: 6px; min-height: 60px; }
+.lobby-player {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    border-left: 4px solid transparent;
+}
+.lobby-player.is-host { border-left-color: var(--gold); }
+.lobby-player.is-me   { background: rgba(184, 138, 255, 0.08); }
+.lobby-player .me-mark { color: var(--text-muted); font-size: 0.8rem; }
+.lobby-room-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.info-row { display: flex; align-items: center; gap: 6px; }
+.info-label {
+    color: var(--text-label);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.6rem;
+}
+.info-value { color: var(--text-main); font-weight: 600; }
+
+/* Кнопки (общие) */
+.btn {
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+    background: #1a1428;
+    border: 1px solid #3a2a55;
+    color: var(--text-main);
+}
+.btn:hover { background: #2a2040; border-color: var(--panel-gold-top); }
+.btn-primary {
+    background: linear-gradient(180deg, #4a3a10, #2a1a08);
+    color: var(--gold-soft);
+    border-color: var(--panel-gold-top);
+}
+.btn-primary:hover { box-shadow: 0 0 14px rgba(212, 175, 55, 0.4); }
+.btn-secondary { background: #1a1428; color: var(--text-main); }
+.btn-secondary:hover { background: #2a2040; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:active { transform: scale(0.97); }
+.btn-big { font-size: 1.1rem; padding: 12px 36px; min-width: 240px; }
+
+/* ============================================================
+ 19  МЕНЮ: подвал (GitHub + Правила)
+   ============================================================ */
+
+/* Обе строки — одной ширины */
+.menu-buttons,
+.menu-footer {
+    width: min(280px, 80vw);
+}
+
+.menu-buttons .btn-big {
+    width: 100%;
+    min-width: 0; /* отменяем старый min-width: 240px, ширина теперь от контейнера */
+}
+
+.menu-footer {
+    display: flex;
+    gap: 12px;
+    margin-top: -10px;
+}
+
+/* GitHub-иконка */
+.btn-icon-link {
+    flex: 0 0 44px; /* квадрат остаётся квадратом */
+    height: 44px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #4a3a10, #2a1a08);
+    border: 1px solid var(--panel-gold-top);
+    color: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+/* Кнопка «Правила» */
+.btn-rules {
+    flex: 1; /* добирает остаток ширины строки */
+    height: 44px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #4a3a10, #2a1a08);
+    border: 1px solid var(--panel-gold-top);
+    color: var(--gold-soft);
+    font-size: 0.9rem;
+    font-family: var(--font-ui);
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+/* Общий ховер для обеих */
+.btn-icon-link:hover,
+.btn-rules:hover {
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.4);
+    transform: scale(1.05);
+}
+
+.btn-icon-link:active,
+.btn-rules:active {
+    transform: scale(0.97);
+}
+
+/* ============================================================
+   МОДАЛКА ПРАВИЛ
+   ============================================================ */
+.rules-panel {
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.rules-content {
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-main);
+}
+
+.rules-content h4 {
+    font-family: var(--font-title);
+    color: var(--gold-soft);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 14px 0 6px;
+}
+
+.rules-content h4:first-child { margin-top: 0; }
+.rules-content ol.rules-steps {
+    margin: 4px 0 0;
+    padding-left: 20px;
+}
+.rules-content ol.rules-steps li {
+    margin-bottom: 4px;
+}
+
+.rules-types {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+}
+.rules-type {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 0 6px 6px 0;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+/* ============================================================
+   КНОПКА СТАРТА ИГРЫ (центр экрана)
+   ============================================================ */
+.start-game-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 300;
+    padding: 18px 52px;
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    background: linear-gradient(180deg, #4a3a10, #2a1a08);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    transition: transform 0.15s;
+}
+.start-game-overlay:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+.start-game-overlay:active {
+    transform: translate(-50%, -50%) scale(0.97);
+}
+
+
+
+
+
+

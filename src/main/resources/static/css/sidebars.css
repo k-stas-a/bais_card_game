@@ -1,0 +1,181 @@
+/* ============================================================
+   5. ЛЕВАЯ ПАНЕЛЬ РЕСУРСОВ
+   ============================================================ */
+#leftSidebar {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch; 
+    gap: 10px;
+    z-index: 20;
+    pointer-events: auto;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+#leftSidebar {
+     left: max(5px, var(--safe-left));   /* было: left: 5px */
+}
+
+.sidebar-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.items-col {
+    justify-content: center;
+    gap: 15px;
+}
+
+.mini-plot {
+    width: 40px;
+    height: 60px;
+    background: var(--card-top);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    color: var(--gold);
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.mini-deck {
+    width: 40px;
+    height: 60px;
+    background: linear-gradient(135deg, #1a1428, var(--card-bot));
+    border: 1px solid #4a3a1a;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 1.5rem;
+    box-shadow: inset 0 0 6px rgba(212,175,55,0.2);
+}
+
+.mini-discard {
+    width: 40px;
+    height: 60px;
+    border: 1px dashed var(--panel-border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: rgba(0,0,0,0.3);
+}
+.mini-discard .card {
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    margin: 0;
+    border: none;
+}
+.mini-discard .card .card-points { font-size: 0.55rem; top: 1px; left: 2px; }
+.mini-discard .card .card-art { font-size: 1rem; }
+.mini-discard .card::before { width: 2px; }
+
+.item-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 1rem;
+    height: 20px;
+}
+.item-circle .item-icon { font-size: 1rem; }
+.item-circle .item-count { color: var(--gold); font-weight: bold; }
+
+/* ============================================================
+   6. ПРАВАЯ ПАНЕЛЬ (Кнопки и Лог)
+   ============================================================ */
+#rightSidebar {
+    position: absolute;
+    right: 1px;
+    bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 8px;
+    z-index: 200;
+    transition: transform 0.3s ease; 
+}
+#rightSidebar.log-open {
+   transform: translateY(calc(65px - 42vh));
+}
+/* Открытый лог: 📋 превращается в ✖ */
+#rightSidebar.log-open .btn-log {
+    font-size: 0;   /* прячем эмодзи из HTML */
+}
+#rightSidebar.log-open .btn-log::before {
+    content: '✖';
+    font-size: 0.9rem;
+}
+
+
+#actionButtons {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.btn-action {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: var(--panel-top);
+    border: 1px solid var(--panel-border);
+    color: var(--gold-soft);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: all 0.2s;
+}
+.btn-action:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+.btn-action:active {
+    transform: scale(0.95);
+}
+.btn-action.btn-primary {
+    background: linear-gradient(180deg, #4a3a10, #2a1a08);
+    border-color: var(--gold);
+}
+.btn-action:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.btn-log {
+    background: var(--panel-top);
+    border: 1px solid var(--panel-border);
+    color: var(--gold-soft);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: var(--font-ui);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.btn-log:hover {
+    border-color: var(--panel-gold-top);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+

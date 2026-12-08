@@ -1,0 +1,78 @@
+/* ============================================================
+   16. ЭКРАН КОНЦА ИГРЫ
+   ============================================================ */
+.game-over-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.game-over-panel {
+    background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+    border: 1px solid var(--panel-border);
+    border-top: 2px solid var(--panel-gold-top);
+    border-radius: 8px;
+    padding: 20px 25px; /* Уменьшили отступы */
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(80, 60, 140, 0.1);
+    max-width: 450px; /* Сделали уже (было 600px) */
+    width: 90%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Уменьшили расстояние между блоками */
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.game-over-panel h2 {
+    font-family: var(--font-title);
+    color: var(--gold-soft);
+    font-size: 1.3rem; /* Уменьшили заголовок (было 1.6rem) */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    margin: 0;
+}
+
+#gameOverWinners {
+    font-size: 1rem; /* Уменьшили текст победителя */
+    color: var(--text-main);
+}
+
+.game-over-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.game-over-table th,
+.game-over-table td {
+    padding: 6px 8px; /* Уменьшили отступы в таблице */
+    border-bottom: 1px solid var(--panel-border);
+    color: var(--text-main);
+    text-align: left;
+    font-size: 0.85rem; /* Сделали шрифт таблицы чуть меньше */
+}
+
+.game-over-table th {
+    color: var(--text-label);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.game-over-table .winner-row {
+    background: rgba(212, 175, 55, 0.1);
+    font-weight: bold;
+    color: var(--gold-soft);
+}
+
+#btnCloseGameOver {
+    align-self: center;
+    margin-top: 10px;
+}
+

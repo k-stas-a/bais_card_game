@@ -1,0 +1,88 @@
+/* ============================================================
+   1. БАЗА: Сброс, шрифты, фон
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Игра на весь экран */
+    background: var(--bg-page-edge);
+    background-image: radial-gradient(ellipse at 50% 0%, var(--bg-page-center) 0%, var(--bg-page-edge) 70%);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================================
+   2. ЭКРАНЫ (Меню / Лобби / Игра)
+   ============================================================ */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+.screen.active {
+    display: flex;
+}
+
+/* ============================================================
+   3. ИГРОВОЙ ЭКРАН (Слои)
+   ============================================================ */
+#gameScreen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    
+    /* Базовый фон (НОЧЬ) */
+    background: radial-gradient(ellipse at 50% 0%, var(--bg-page-center) 0%, var(--bg-page-edge) 70%);
+    z-index: 1; /* Создаем контекст для слоев */
+}
+
+/* Слой ДНЯ, который будет выезжать */
+#gameScreen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+   background:
+    radial-gradient(ellipse 90% 35% at 50% -5%, rgba(255, 220, 140, 0.45) 0%, rgba(255, 220, 140, 0.0) 70%),
+    radial-gradient(ellipse at 50% 0%, #4a6a8a 0%, #1a2a3a 70%);
+
+    z-index: 0; /* Лежит на фоне, но под рукой и кнопками */
+    
+    /* Изначально слой спрятан наверху */
+    transform: translateY(-100%);
+    
+    /* Плавная анимация (1.5 секунды, мягкое ускорение) */
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    pointer-events: none; /* Чтобы не мешал кликам */
+}
+
+/* Когда включается день, слой выезжает вниз */
+#gameScreen.theme-day::before {
+    transform: translateY(0);
+}
+
+#baseLayer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    z-index: 10; /* Поверх игрового поля */
+}
+

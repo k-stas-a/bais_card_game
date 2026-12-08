@@ -1,0 +1,58 @@
+:root {
+    /* ===== НОВЫЕ (эталон) ===== */
+    --bg-page-center: #1a1028;
+    --bg-page-edge:   #08060c;
+
+    --panel-top:      #0f0c18;
+    --panel-bot:      #0a0810;
+    --panel-border:   #2a2040;
+    --panel-gold-top: #6a5a30;
+
+    --card-top:       #141020;
+    --card-bot:       #0a0810;
+    --card-border:    #2a2040;
+
+    --gold:           #d4af37;
+    --gold-soft:      #e8d48a;
+    --purple:         #b88aff;
+    --purple-glow:    rgba(184,138,255,0.5);
+
+    --text-main:      #d8d0e0;
+    --text-muted:     #9990a8;
+    --text-label:     #6a5a80;
+
+    --font-card:      'Kurale', serif;
+    --font-title:     'Ruslan Display', serif;
+    --font-ui:        'Philosopher', serif;
+
+    /* ===== РАЗМЕРЫ КАРТ ===== */
+    --card-w:         clamp(44px, 4.5vw, 62px);
+    --card-h:         calc(var(--card-w) * 1.44);
+    --card-overlap:   calc(var(--card-w) * 0.26);
+    --stack-gap:      clamp(8px, 1vw, 14px);
+    --group-gap:      clamp(10px, 1.2vw, 16px);
+
+    /* ===== АЛИАСЫ — старые имена живут, чтобы ничего не отвалилось ===== */
+    --bg-table:       var(--bg-page-edge);
+    --bg-panel:       var(--panel-top);
+    --bg-elem:        rgba(0,0,0,0.4);
+    --bg-elem-dark:   rgba(0,0,0,0.6);
+    --text-light:     var(--text-main);
+    --text-white:     var(--text-main);
+    --text-dark:      #222222;
+    --shadow:         0 4px 16px rgba(0,0,0,0.7);
+    --radius:         8px;
+    --border-current: var(--purple);
+    --card-man:       #4a86c9;
+    --card-woman:     #b85cc9;
+    --card-villain:   #d63a3a;
+    --card-place:     #3fb856;
+    --card-event:     #e0a838;
+
+    /* ===== SAFE AREA (вырез/остров iPhone) ===== */
+--safe-top:    env(safe-area-inset-top, 0px);
+--safe-right:  env(safe-area-inset-right, 0px);
+--safe-bottom: env(safe-area-inset-bottom, 0px);
+--safe-left:   env(safe-area-inset-left, 0px);
+
+}

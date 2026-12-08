@@ -1,0 +1,84 @@
+/* ============================================================
+   9. ЦЕНТРАЛЬНАЯ ИГРОВАЯ ЗОНА
+   ============================================================ */
+#centerPlayArea {
+    position: absolute;
+    top: 15vh; 
+    bottom: 25vh;
+    left: 130px;
+    right: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 0.3s ease, z-index 0.3s ease;
+    opacity: 0.60;
+}
+#centerPlayArea.active {
+    opacity: 1;
+    z-index: 50;
+    pointer-events: none;
+}
+#centerPlayArea.active .card {
+    pointer-events: auto; 
+}
+
+.common-zone {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    height: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px;
+}
+.common-zone .card {
+    --zone-card-h: 67px;
+    --zone-card-w: calc(var(--zone-card-h) / 1.44);
+    width: var(--zone-card-w);
+    height: var(--zone-card-h);
+    flex-shrink: 0;
+}
+
+.card-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.group-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+}
+.card-wrapper {
+    position: relative;
+    display: inline-flex;
+}
+.card-badge {
+    position: absolute;
+    top: -10px;
+    right: -6px;
+    background: var(--gold);
+    color: #000;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    z-index: 10;
+    pointer-events: none;
+}
+

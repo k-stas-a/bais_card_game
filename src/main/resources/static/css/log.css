@@ -1,0 +1,76 @@
+/* ============================================================
+   12. ЛОГ
+   ============================================================ */
+#logOverlay {
+    position: absolute;
+    right: 0px;
+    bottom: 0px;
+    width: clamp(220px, 30vw, 350px);
+    max-height: calc(42vh - 20px);
+    z-index: 150;
+    pointer-events: none;
+    overflow: hidden;
+}
+#logOverlay .log-panel {
+    background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+    border: 1px solid var(--panel-border);
+    border-top: 2px solid var(--panel-gold-top);
+    border-radius: 8px;
+    padding: 10px 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    height: calc(42vh - 20px);
+    overflow: hidden;
+    pointer-events: auto;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+#logOverlay.active .log-panel {
+    transform: translateY(0);
+}
+.log-header {
+    font-weight: 600;
+    color: var(--gold-soft);
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--panel-border);
+    padding-bottom: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.log-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.8rem;
+}
+.log-content .log-entry {
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 2px 0;
+}
+/* Скролл лога: тонкий золотой на тёмной дорожке */
+.log-content {
+    scrollbar-width: thin;                      /* Firefox */
+    scrollbar-color: var(--panel-gold-top) rgba(0, 0, 0, 0.3);
+}
+.log-content::-webkit-scrollbar {
+    width: 6px;
+}
+.log-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+.log-content::-webkit-scrollbar-thumb {
+    background: var(--panel-gold-top);
+    border-radius: 3px;
+}
+.log-content::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-soft);
+}
+
+
