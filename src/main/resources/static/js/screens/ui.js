@@ -3,6 +3,7 @@ import { getCurrentPlayerName } from '../state.js';
 
 export function showScreen(name) {
     document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+
     const target = document.getElementById(name + 'Screen');
     if (target) target.classList.add('active');
 }
