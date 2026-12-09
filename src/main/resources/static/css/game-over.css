@@ -76,3 +76,19 @@
     margin-top: 10px;
 }
 
+/* Кнопка сдачи */
+.btn-surrender {
+    position: absolute;
+    top: 0px;
+    right: 25%; /* Сдвигаем влево от края, чтобы не мешать картам соперника */
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--panel-border);
+    color: var(--gold-soft);
+    font-size: 1.2rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.2s;
+}nfr
+

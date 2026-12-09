@@ -96,6 +96,20 @@ public class TurnService {
         return session;
     }
 
+    /** Игрок сдается и завершает игру. */
+    public GameSession surrender(String gameId, String playerName) {
+        GameSession session = gameService.getGame(gameId);
+        if (session == null) throw new IllegalArgumentException("Игра не найдена");
+        if (session.isFinished()) return session;
+
+        broadcastService.sendLog(session, playerName + ": 🏳️ сдался и завершил игру");
+
+        // Начисляем очки по картам Б и завершаем игру
+        plotBService.finishGame(session);
+
+        return session;
+    }
+
     /** Фаза 2: доступные действия (для отрисовки кнопок). */
     public List<AvailableAction> getAvailableActions(String gameId) {
         return itemPhaseService.getAvailableActions(gameId);

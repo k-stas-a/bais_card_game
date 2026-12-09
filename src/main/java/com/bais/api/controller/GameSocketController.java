@@ -93,6 +93,17 @@ public class GameSocketController {
         return Map.of("message", msg);
     }
 
+    @MessageMapping("/game/{gameId}/surrender")
+    public void surrender(@DestinationVariable String gameId, Principal principal) {
+        // Здесь не проверяем чей ход, сдаться можно всегда
+        GameSession session = gameService.getGame(gameId);
+        if (session == null) throw new IllegalArgumentException("Игра не найдена");
+        if (session.isFinished()) throw new IllegalStateException("Игра уже закончена");
+
+        session = turnService.surrender(gameId, principal.getName());
+        broadcastService.broadcast(session);
+    }
+
     private GameSession getSessionAndCheckTurn(String gameId, Principal principal) {
         if (principal == null) throw new IllegalStateException("Игрок не авторизован в WebSocket");
         GameSession session = gameService.getGame(gameId);
@@ -105,4 +116,5 @@ public class GameSocketController {
         }
         return session;
     }
+
 }

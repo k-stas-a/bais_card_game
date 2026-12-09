@@ -103,4 +103,16 @@ public class GameController {
         return mapper.toDto(session, resolveViewerName(session, token));
     }
 
+    @PostMapping("/{gameId}/surrender")
+    public GameStateDto surrender(@PathVariable String gameId,
+                                  @RequestHeader(value = "X-Player-Token", required = false) String token) {
+        GameSession session = gameService.getGame(gameId);
+        if (session != null) {
+            String viewerName = resolveViewerName(session, token);
+            session = turnService.surrender(gameId, viewerName != null ? viewerName : "Игрок");
+            broadcastService.broadcast(session);
+        }
+        return mapper.toDto(session, resolveViewerName(session, token));
+    }
+
 }

@@ -109,6 +109,8 @@
      ЭКРАН ИГРЫ
      ============================================================ -->
 <div id="gameScreen" class="screen">
+    <!-- Кнопка сдачи -->
+    <button id="btnSurrender" class="btn-surrender" title="Сдаться">🏳️</button>
     <!-- ЛЕВАЯ ПАНЕЛЬ РЕСУРСОВ -->
     <div id="leftSidebar">
         <div class="sidebar-col">
@@ -244,6 +246,18 @@
         </div>
     </div>
 </div>
+
+    <!-- МОДАЛКА СДАЧИ -->
+    <div id="surrenderModal" class="modal-overlay" style="display:none;">
+        <div class="modal-panel" style="max-width: 350px; text-align: center;">
+            <h3>Завершить игру?</h3>
+            <p style="margin: 15px 0; color: var(--text-main);">Вы уверены, что хотите сдаться? Игра будет завершена для всех участников.</p>
+            <div class="modal-actions" style="justify-content: center; gap: 10px;">
+                <button class="btn btn-primary" id="btnConfirmSurrender">Да, сдаться</button>
+                <button class="btn btn-secondary" id="btnCancelSurrender">Отмена</button>
+            </div>
+        </div>
+    </div>
 
 
 <!-- ЭКРАН ФИНАЛА -->

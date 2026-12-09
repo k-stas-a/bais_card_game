@@ -3,7 +3,8 @@ import {
     skipItem,
     applyCardWithTargets,
     applyItemAction,
-    endTurn
+    endTurn,
+    surrenderGame
 } from '../api.js';
 import { getGameState, setSelectionActive, clearStoredGameId } from '../state.js';
 import { sendAction, disconnectSocket } from '../socket.js';
@@ -110,4 +111,16 @@ export function handleCloseGameOver() {
     }
     // В любом случае перезагружаем страницу
     window.location.reload();
+}
+// Конец игры по кнопке
+export async function handleConfirmSurrender() {
+    try {
+        await surrenderGame();
+        clearStoredGameId();
+        disconnectSocket();
+        window.location.reload(); // Перезагружаем страницу, чтобы вернуться в меню
+    } catch (error) {
+        alert("Ошибка при завершении игры: " + error.message);
+        document.getElementById('surrenderModal').style.display = 'none';
+    }
 }

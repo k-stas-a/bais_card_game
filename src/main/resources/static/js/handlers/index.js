@@ -4,7 +4,7 @@ import { toggleTargetSelection } from './targets.js';
 import { handleCardClick, handleItemClick } from './cards.js';
 import {
     handleSkipItem,handleStartFirstTurn,
-    handleConfirmTargets, handleEndTurn, handleCloseGameOver
+    handleConfirmTargets, handleEndTurn, handleCloseGameOver, handleConfirmSurrender
 } from './buttons.js';
 import { selection, resetSelection, currentPlayerName } from './context.js';
 import { getGameState, setSelectionActive } from '../state.js'; 
@@ -141,6 +141,17 @@ export function initHandlers() {
             }
         });
     }
+
+        // Кнопка и модалка сдачи
+        document.getElementById('btnSurrender')?.addEventListener('click', () => {
+            document.getElementById('surrenderModal').style.display = 'flex';
+        });
+
+        document.getElementById('btnCancelSurrender')?.addEventListener('click', () => {
+            document.getElementById('surrenderModal').style.display = 'none';
+        });
+
+        document.getElementById('btnConfirmSurrender')?.addEventListener('click', handleConfirmSurrender);
 
     // Карты Путь и Цель
     document.getElementById('plotADisplay')?.addEventListener('click', () => openPlotModal('A'));

@@ -3,7 +3,7 @@
 /* ==================================================
    ИМПОРТЫ И КОНСТАНТЫ
    ================================================== */
-import { getGameState, setGameState, getGameId, getPlayerToken } from './state.js';
+import { getGameState, setGameState, getGameId, getPlayerToken, setStoredGameId, clearPlayerToken } from './state.js';
 import { renderGame } from './render/index.js';
 import { isSocketConnected, sendAction } from './socket.js';
 
@@ -103,6 +103,8 @@ export async function createGame() {
     if (!response.ok) throw new Error(await extractError(response));
     const data = await response.json();
     setGameState(data);
+     setStoredGameId(data.id);
+     clearPlayerToken();
     renderGame();
     return data;
 }
@@ -241,6 +243,22 @@ export async function getCardTargets(cardId) {
     const gameId = getGameId();
     if (!gameId) return null;
     const response = await fetch(`${API_BASE}/api/game/${gameId}/card-targets/${cardId}`);
+    if (!response.ok) throw new Error(await extractError(response));
+    return await response.json();
+}
+/* ==================================================
+   Принуждение к концу игры
+   ================================================== */
+export async function surrenderGame() {
+    const gameId = getGameId();
+    if (!gameId) return;
+
+    if (isSocketConnected()) {
+        sendAction(`/game/${gameId}/surrender`);
+        return;
+    }
+
+    const response = await fetch(`${API_BASE}/api/game/${gameId}/surrender`, { method: 'POST' });
     if (!response.ok) throw new Error(await extractError(response));
     return await response.json();
 }
