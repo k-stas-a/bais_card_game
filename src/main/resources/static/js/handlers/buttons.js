@@ -6,7 +6,7 @@ import {
     endTurn,
     surrenderGame
 } from '../api.js';
-import { getGameState, setSelectionActive, clearStoredGameId } from '../state.js';
+import { getGameState, setSelectionActive, clearStoredGameId, setCurrentLobbyId, clearPlayerToken } from '../state.js';
 import { sendAction, disconnectSocket } from '../socket.js';
 import { addLogEntry } from '../render/index.js';
 import {
@@ -105,6 +105,8 @@ export function handleCloseGameOver() {
     console.log('🔴 Нажата кнопка Закрыть финал');
     try {
         clearStoredGameId();
+         setCurrentLobbyId(null); // <--- ОЧИЩАЕМ ЛОББИ
+         clearPlayerToken();      // <--- ОЧИЩАЕМ ТОКЕН
         disconnectSocket();
     } catch (e) {
         console.error('Ошибка при очистке данных:', e);
@@ -117,8 +119,10 @@ export async function handleConfirmSurrender() {
     try {
         await surrenderGame();
         clearStoredGameId();
+        setCurrentLobbyId(null); // <--- ОЧИЩАЕМ ЛОББИ
+        clearPlayerToken();
         disconnectSocket();
-        window.location.reload(); // Перезагружаем страницу, чтобы вернуться в меню
+        window.location.reload();
     } catch (error) {
         alert("Ошибка при завершении игры: " + error.message);
         document.getElementById('surrenderModal').style.display = 'none';

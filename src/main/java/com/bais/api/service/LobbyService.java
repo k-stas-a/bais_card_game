@@ -65,7 +65,11 @@ public class LobbyService {
             throw new IllegalStateException("В лобби нет свободных мест");
         }
         if (lobby.getPlayers().contains(playerName)) {
-            throw new IllegalArgumentException("Этот игрок уже в лобби");
+            // Если игрок уже в лобби, просто возвращаем ему его токен
+            String existingToken = lobby.getPlayerTokens().get(playerName);
+            if (existingToken != null) {
+                return new LobbyWithTokenResponse(lobby, existingToken);
+            }
         }
         if (usedNames.contains(playerName)) {
             throw new IllegalArgumentException("Имя уже занято: " + playerName);

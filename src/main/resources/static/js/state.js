@@ -11,7 +11,6 @@ let selectionActive = false;
 /* ==================================================
    СОСТОЯНИЕ ЛОББИ И ИГРОКА
    ================================================== */
-let currentLobbyId = null;
 
 const NAME_KEY = 'baisPlayerName';
 
@@ -49,14 +48,28 @@ export function getSelectionActive() {
 }
 
 /* ==================================================
-   ЛОББИ
+   ЛОББИ (сохраняется в localStorage)
    ================================================== */
+const LOBBY_KEY = 'baisLobbyId';
+
 export function getCurrentLobbyId() {
-    return currentLobbyId;
+    try {
+        return localStorage.getItem(LOBBY_KEY);
+    } catch {
+        return null;
+    }
 }
 
 export function setCurrentLobbyId(id) {
-    currentLobbyId = id;
+    try {
+        if (id) {
+            localStorage.setItem(LOBBY_KEY, id);
+        } else {
+            localStorage.removeItem(LOBBY_KEY);
+        }
+    } catch {
+        // игнорируем
+    }
 }
 
 /* ==================================================
